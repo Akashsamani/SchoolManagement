@@ -1,0 +1,19 @@
+<ehcache updateCheck="false">
+
+    <defaultCache
+        maxElementsInMemory="1000"
+        eternal="false"
+        timeToIdleSeconds="300"
+        timeToLiveSeconds="600"
+        overflowToDisk="false"
+        statistics="true" />
+
+    <!-- Entity cache -->
+    <cache name="com.model.User"
+           maxElementsInMemory="1000"
+           eternal="false"
+           timeToIdleSeconds="300"
+           timeToLiveSeconds="600"
+           overflowToDisk="false"
+           statistics="true" />
+</ehcache>

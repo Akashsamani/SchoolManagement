@@ -1,0 +1,50 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="UserReport" language="java" columnCount="1" pageWidth="595" pageHeight="842" whenNoDataType="NoPages" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="9d18a035-55a4-4a26-9164-7b54ccaba0a8">
+	<query language="sql"><![CDATA[]]></query>
+	<field name="id" class="java.lang.Integer"/>
+	<field name="name" class="java.lang.String"/>
+	<field name="lastName" class="java.lang.String"/>
+	<field name="number" class="java.lang.String"/>
+	<field name="email" class="java.lang.String"/>
+	<title height="50">
+		<element kind="staticText" uuid="fbccd212-c0e0-4298-b968-5a219bc77aa6" x="0" y="0" width="555" height="30" fontSize="16.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[User Report]]></text>
+		</element>
+	</title>
+	<columnHeader height="20">
+		<element kind="staticText" uuid="3cec7df2-1a27-4a6e-8cd7-610c55da76d1" x="0" y="0" width="50" height="20">
+			<text><![CDATA[ID]]></text>
+		</element>
+		<element kind="staticText" uuid="76e51874-21f4-48ac-8375-434a0bf1e1f6" x="50" y="0" width="100" height="20">
+			<text><![CDATA[Name]]></text>
+		</element>
+		<element kind="staticText" uuid="ee2d3fe8-3bfe-42b0-8ac4-706453900d52" x="150" y="0" width="100" height="20">
+			<text><![CDATA[Last Name]]></text>
+		</element>
+		<element kind="staticText" uuid="d3caad56-aecd-47df-860c-e421a89b7adb" x="250" y="0" width="100" height="20">
+			<text><![CDATA[Number]]></text>
+		</element>
+		<element kind="staticText" uuid="d22e54f1-3550-45b1-ab71-2fb4f2ebb9e4" x="350" y="0" width="200" height="20">
+			<text><![CDATA[Email]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="20">
+			<element kind="textField" uuid="4294be1d-5dfc-4d22-9d7e-452f5c1f3d30" x="0" y="0" width="50" height="20">
+				<expression><![CDATA[$F{id}]]></expression>
+			</element>
+			<element kind="textField" uuid="186410d1-05ec-4098-b299-92fca6b0bd47" x="50" y="0" width="100" height="20">
+				<expression><![CDATA[$F{name}]]></expression>
+			</element>
+			<element kind="textField" uuid="85e52da8-ff3e-4379-a3ac-d4ecd81e9586" x="150" y="0" width="100" height="20">
+				<expression><![CDATA[$F{lastName}]]></expression>
+			</element>
+			<element kind="textField" uuid="238bcb82-4e33-441c-b54f-bd363be6d63f" x="250" y="0" width="100" height="20">
+				<expression><![CDATA[$F{number}]]></expression>
+			</element>
+			<element kind="textField" uuid="90bb11dc-e2dc-477b-b0f4-21aa62175a44" x="350" y="0" width="200" height="20">
+				<expression><![CDATA[$F{email}]]></expression>
+			</element>
+		</band>
+	</detail>
+</jasperReport>

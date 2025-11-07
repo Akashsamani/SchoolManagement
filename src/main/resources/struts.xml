@@ -1,0 +1,113 @@
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN" "http://struts.apache.org/dtds/struts-2.5.dtd">
+<struts>
+    <constant name="struts.devMode" value="true"/>
+
+    <package name="default" namespace="/" extends="struts-default">
+        <!-- User Actions -->
+        <action name="addUser" class="com.action.AddUser" method="addUser">
+            <result name="SUCCESS" type="redirect">listUser</result>
+            <result name="ERROR" type="redirect">/error.jsp</result>
+        </action>
+
+        <action name="updateUser" class="com.action.UpdateAction" method="updateUser">
+            <result name="SUCCESS">/UpdateUser.jsp</result>
+            <result name="ERROR">/Login.jsp</result>
+        </action>
+
+        <!-- Role Actions -->
+        <action name="addRole" class="com.action.RoleAction" method="addRole">
+            <result name="SUCCESS" type="redirect">listRole</result>
+        </action>
+        <action name="listRole" class="com.action.RoleAction" method="listRole">
+            <result name="SUCCESS">/roleList.jsp</result>
+        </action>
+        <action name="deleteRole" class="com.action.RoleAction" method="deleteRole">
+            <result name="SUCCESS" type="redirect">listRole</result>
+        </action>
+        <action name="updateRole" class="com.action.RoleAction" method="updateRole">
+            <result name="SUCCESS">updateRole.jsp</result>
+        </action>
+        <action name="editRole" class="com.action.RoleAction" method="editRole">
+            <result name="SUCCESS">/RoleList.jsp</result>
+        </action>
+
+        <action name="loginPage" class="com.action.LoginAction" method="loginPage">
+            <result name="success">/login.jsp</result>
+        </action>
+        <action name="login" class="com.action.LoginAction" method="login">
+            <result name="success">/notRoleUser.jsp</result>
+            <result name="admin">/adminDashboard.jsp</result>
+            <result name="test">/testDashboard.jsp</result>
+            <result name="user">/userDashboard.jsp</result>
+            <result name="error">/error.jsp</result> <!-- use this when wrong password -->
+            <result name="alreadyLoggedIn">/already-logged.jsp</result>
+        </action>
+        <action name="logout" class="com.action.LoginAction" method="logout">
+            <result name="success" type="redirect">/index.jsp</result>
+        </action>
+        <!-- Test comboBox -->
+        <action name="comboBox" class="com.action.Test" method="comboBox">
+            <result name="SUCCESS">/dropdown.jsp</result>
+        </action>
+
+
+        <action name="getProvinces" class="com.action.ProvinceAction" method="execute">
+            <result name="SUCCESS">/provinces.jsp</result>
+            <result name="ERROR">/error.jsp</result>
+        </action>
+
+        <action name="register" class="com.action.EmailTest" method="register">
+            <result name="SUCCESS">/register.jsp</result>
+        </action>
+
+        <action name="checkUser" class="com.action.EmailTest" method="checkUser">
+            <result name="SUCCESS">/verify.jsp</result>
+        </action>
+        <action name="verifyCode" class="com.action.EmailTest" method="verifyCode">
+            <result name="SUCCESS">/success.jsp</result>
+            <result name="ERROR">/error.jsp</result>
+        </action>
+        <action name="getUser" class="com.action.GetUserAction">
+            <result name="SUCCESS">/getUser.jsp</result>
+        </action>
+
+        <action name="listUser" class="com.action.ListUser" method="listUser">
+            <result name="SUCCESS">/UsersList.jsp</result>
+            <result name="ERROR" type="redirect">/error.jsp</result>
+        </action>
+
+        <action name="registerUser" class="com.action.UserRegistrationAction" method="registerUser">
+            <result name="SUCCESS">success.jsp</result>
+            <result name="ERROR">create_user.jsp</result>
+        </action>
+
+        <action name="listPermission" class="com.action.PermissionAction" method="listPermission">
+            <result name="SUCCESS">/listPermission.jsp</result>
+        </action>
+        <action name="deleteUser" class="com.action.DeleteAction" method="deleteUser">
+            <result name="SUCCESS" type="redirect">listUser</result>
+        </action>
+
+        <action name="addPermission" class="com.action.PermissionAction" method="addPermission">
+            <result name="SUCCESS" type="redirect">/index.jsp</result>
+        </action>
+
+        <action name="editUser" class="com.action.UpdateAction" method="editUser">
+            <result name="SUCCESS" type="redirect">listUser</result>
+        </action>
+
+
+
+
+        <action name="userReport" class="com.action.UserReportAction">
+            <result name="success">/reports/UserReport.pdf</result>
+            <result name="error">/error.jsp</result>
+        </action>
+
+        <action name="backupDatabaseAction" class="com.action.BackupDatabaseAction">
+            <result name="success">/backup-success.jsp</result>
+        </action>
+
+
+    </package>
+</struts>

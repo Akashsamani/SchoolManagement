@@ -1,0 +1,47 @@
+<Configuration status="WARN">
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <!-- Short logger name + colors -->
+            <PatternLayout pattern="[%highlight{%d{HH:mm:ss} %-5level}] %c{1} - %msg%n"/>
+        </Console>
+
+        <RollingFile name="FileLogger"
+                     fileName="C:/logstest/app.log"
+                     filePattern="C:/logstest/app-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} [%t] %-5level %c{1} - %msg%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="160KB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <!-- Hibernate SQL only (at INFO or DEBUG if you want queries) -->
+        <Logger name="org.hibernate.SQL" level="info" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="FileLogger"/>
+        </Logger>
+
+        <!-- Hibernate parameter bindings (only enable when debugging) -->
+        <Logger name="org.hibernate.type.descriptor.sql.BasicBinder" level="warn" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="FileLogger"/>
+        </Logger>
+
+        <!-- Hibernate cache (turned off unless needed) -->
+        <Logger name="org.hibernate.cache" level="warn" additivity="false"/>
+
+        <!-- Your application package -->
+        <Logger name="com.schoolmanagement" level="debug" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="FileLogger"/>
+        </Logger>
+
+        <!-- Root logger -->
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="FileLogger"/>
+        </Root>
+    </Loggers>
+</Configuration>
